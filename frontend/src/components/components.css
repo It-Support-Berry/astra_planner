@@ -1,0 +1,43 @@
+.buttonForm{
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.buttonForm button{
+    /* background-color: #004c9d; */
+    background-color:#06223d;
+    width: 150px;
+    color: white;
+    font-size: larger;
+    font-weight: bold;
+    margin-bottom: 15px;
+    height: 40px;
+    
+}
+
+Link{
+    background-color: #004c9d;
+    width: 150px;
+    color: white;
+    font-size: larger;
+    font-weight: bold;
+    margin-bottom: 15px;
+    height: 40px;
+}
+
+/* .link{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 20px;
+} */
+
+/* Button{
+    background-color: #004c9d;
+    width: 150px;
+    font-size: larger;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1;
+    height: 40px;
+} */

@@ -1,0 +1,44 @@
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon {
+    width: 160px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem;
+}
+
+.menu-bar {
+    height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+    overflow: hidden; 
+}
+
+.header {
+    background-color: rgba(255, 255, 255, 0.952);
+}
+.header Search Button{
+    background-color: red;
+}
+
+.content {
+    padding: 24px; 
+    overflow: auto; 
+    height: calc(100vh - 64px); 
+    margin: 0; 
+    box-sizing: border-box; 
+}
+
+.sidebar {
+    position: fixed; 
+    height: 100vh; 
+    overflow-y: hidden;
+}
+

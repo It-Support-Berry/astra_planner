@@ -1,0 +1,79 @@
+"use client";
+
+import { CustomDetailView } from '@/components/shared/CustomDetailView';
+import { CustomErrorModal } from '@/components/shared/CustomErrorModal';
+import { DownloadDetailPDFButton } from '@/components/shared/CustomGeneratePdf';
+import CustomLink from '@/components/shared/CustomLink';
+import { getDysfunctionById } from '@/modules/dysfunction/dysfunction.module';
+import Loading from '@/components/shared/ComtomLoading';
+import { format } from 'date-fns';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+
+/**
+ * Ce composant affiche les détails d'un dysfonctionnement (Alas) de type security à partir de son id
+ * Il utilise les hooks d'état pour stocker les dysfonctionnements ainsi que l'état de chargement.
+ */
+export default function SecurityById({ params : {Id} }){
+
+    const router = useRouter();
+    const [dysfunction, setDysfunction] = useState([]);
+    const [loading, setLoading] = useState(false);
+
+
+    // Fonction pour récupérer les détails d'un aléa
+    useEffect(() => {
+        setLoading(true);
+        const fetchDysfunction = async () => {
+            try {
+                const response = await getDysfunctionById(Id);
+                setDysfunction(response.data);
+                setLoading(false);
+                
+            } catch (error) {
+                CustomErrorModal({
+                    content: `Lors de la récupération des informations détaillées`,
+                    router: router,
+                })
+            }
+        };
+        fetchDysfunction();
+    }, [Id, router]);
+    
+    
+    
+    // Tableau contenant les informations à afficher sur la page 
+    const detailsData = [
+        { key: 'machine', label: 'Machine(s)', value: dysfunction.machine?.map(m => m.name).join(', ')},
+        { key: 'dysfunctionDefault', label: 'Motif', value: dysfunction.dysfunctionDefaults?.name},
+        { key: 'team', label: 'Équipe', value: dysfunction.team?.name },
+        { key: 'createdBy', label: 'Crée par', value: `${dysfunction.user?.firstname} ${dysfunction.user?.lastname}` },
+        { key: 'creationDate', label: 'Date de création', value: dysfunction.createdAt ? format(new Date(dysfunction.createdAt), "dd/MM/yyyy 'à' HH:mm:ss") : 'Non disponible' },
+        { key: 'validatedBy', label: 'Validé par', value: `${dysfunction.userResolve?.firstname} ${dysfunction.userResolve?.lastname}` },
+        { key: 'validationDate', label: 'Date de validation', value: dysfunction.updatedAt ? format(new Date(dysfunction.updatedAt), "dd/MM/yyyy 'à' HH:mm:ss") : 'Non disponible' },
+        { key: 'default', label: 'Défaut', value: dysfunction.defaults },
+        { key: 'solution', label: 'Solution', value: dysfunction.solution || 'Non disponible' },
+    ];
+
+        
+
+    return loading ? <Loading /> : (
+        <>
+            <h1>Détails de la sécurité</h1>
+            <CustomDetailView
+                data={detailsData}
+                title={
+                    <div className="mt-5 flex items-center justify-between">
+                        <CustomLink path="/historical/dysfunctions" />
+                        <DownloadDetailPDFButton
+                            data={detailsData}
+                            title="Détails d'un aléa"
+                            filename={`details_sécurité.pdf`}
+                        />
+                    </div>
+                }
+            />
+        </>
+    );
+}
